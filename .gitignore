@@ -37,7 +37,6 @@ Thumbs.db
 # Data / outputs
 *.csv
 *.xlsx
-*.png
 *.jpg
 *.jpeg
 *.pdf
