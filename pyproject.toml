@@ -1,0 +1,18 @@
+[project]
+name = "sampling-ui-project"
+version = "0.1.0"
+description = "A Streamlit UI for random sample generation, distribution comparison, and KS testing."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+    { name = "打聞吸" }
+]
+dependencies = [
+    "streamlit>=1.30",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+    "scipy>=1.10"
+]
+
+[tool.setuptools]
+packages = ["samplers", "utils"]
