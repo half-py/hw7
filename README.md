@@ -1,29 +1,77 @@
-# 隨機樣本產生與分布檢定 UI
+# Random Sampling Simulation UI
 
-本專案使用 Python 與 Streamlit 製作一個互動式 UI，用來展示不同方法產生隨機樣本，並比較模擬樣本與理論分布的差異。
+<p align="center">
+  <img src="assets/app_overview.png" alt="Application Overview" width="850">
+</p>
 
-目前支援三種抽樣方法：
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.9%2B-blue?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/UI-Streamlit-ff4b4b?logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/Charts-Matplotlib-orange" alt="Matplotlib">
+  <img src="https://img.shields.io/badge/Stats-SciPy-8CAAE6?logo=scipy&logoColor=white" alt="SciPy">
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="Platform">
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
+</p>
 
-1. Acceptance-Rejection 方法產生標準常態分布 $N(0,1)$
-2. Box-Muller 極座標轉換產生標準常態分布 $N(0,1)$
-3. Acceptance-Rejection 方法產生標準柯西分布 $\mathrm{Cauchy}(0,1)$
-
-每一種方法都會提供：
-
-- 隨機樣本產生
-- 樣本摘要統計量
-- 樣本直方圖與理論密度函數比較
-- Kolmogorov-Smirnov 檢定
-- 前 20 筆樣本預覽
+<p align="center">
+  <b>An interactive Streamlit application for random sampling simulation, distribution comparison, and goodness-of-fit testing.</b>
+</p>
 
 ---
 
-## 專案結構
+## Overview
+
+This project provides a simple but structured statistical simulation interface built with **Python** and **Streamlit**.  
+It demonstrates how to generate random samples from target distributions, visualise the simulated samples against theoretical density functions, and evaluate the sampling result using the Kolmogorov-Smirnov goodness-of-fit test.
+
+目前支援三種抽樣方法：
+
+1. Acceptance-Rejection Sampling for the standard normal distribution $N(0,1)$
+2. Box-Muller Transform for the standard normal distribution $N(0,1)$
+3. Acceptance-Rejection Sampling for the standard Cauchy distribution $\mathrm{Cauchy}(0,1)$
+
+---
+
+## Demo
+
+> Put your result screenshot here:
+>
+> ```text
+> assets/app_overview.png
+> ```
+>
+> 建議只放一張完整 UI 成果圖即可，讓 GitHub 首頁保持乾淨。
+
+<p align="center">
+  <img src="assets/app_overview.png" alt="Sampling Simulation UI Demo" width="850">
+</p>
+
+---
+
+## Features
+
+| Feature | Description |
+|---|---|
+| Interactive UI | Use Streamlit to control sampling method, sample size, and random seed |
+| Random Sampling | Generate samples using Acceptance-Rejection and Box-Muller methods |
+| Distribution Comparison | Compare simulated histogram with the theoretical density curve |
+| Goodness-of-Fit Test | Apply the Kolmogorov-Smirnov test |
+| Modular Design | Separate samplers, plotting utilities, and statistical tests |
+| Chinese Plot Support | Support Chinese labels in Matplotlib figures |
+
+---
+
+## Project Structure
 
 ```text
 sampling_ui_project/
 │
 ├── app.py
+├── README.md
+├── requirements.txt
+│
+├── assets/
+│   └── app_overview.png
 │
 ├── samplers/
 │   ├── __init__.py
@@ -31,67 +79,50 @@ sampling_ui_project/
 │   ├── normal_box_muller.py
 │   └── cauchy_ar.py
 │
-├── utils/
-│   ├── __init__.py
-│   ├── plot_utils.py
-│   └── test_utils.py
-│
-└── requirements.txt
+└── utils/
+    ├── __init__.py
+    ├── plot_utils.py
+    └── test_utils.py
 ```
 
 ---
 
-## 檔案說明
+## Installation
 
-| 檔案 | 功能 |
-|---|---|
-| `app.py` | Streamlit 程式入口，負責 UI 與流程控制 |
-| `samplers/normal_ar.py` | 使用 Acceptance-Rejection 方法產生標準常態分布 |
-| `samplers/normal_box_muller.py` | 使用 Box-Muller 極座標轉換產生標準常態分布 |
-| `samplers/cauchy_ar.py` | 使用 Acceptance-Rejection 方法產生標準柯西分布 |
-| `utils/plot_utils.py` | 畫出樣本直方圖與理論密度函數 |
-| `utils/test_utils.py` | 執行 Kolmogorov-Smirnov 檢定 |
-| `requirements.txt` | 專案所需套件 |
-
----
-
-## 安裝方式
-
-請先確認已安裝 Python。
-
-建議 Python 版本：
+Clone the repository:
 
 ```bash
-Python 3.9+
+git clone <your-repository-url>
+cd sampling_ui_project
 ```
 
-建立虛擬環境：
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-啟動虛擬環境。
+Activate the virtual environment.
 
-Windows PowerShell：
+Windows PowerShell:
 
 ```bash
 .venv\Scripts\Activate.ps1
 ```
 
-Windows CMD：
+Windows CMD:
 
 ```bash
 .venv\Scripts\activate
 ```
 
-macOS / Linux：
+macOS / Linux:
 
 ```bash
 source .venv/bin/activate
 ```
 
-安裝套件：
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -99,218 +130,209 @@ pip install -r requirements.txt
 
 ---
 
-## requirements.txt
+## Usage
 
-如果尚未建立 `requirements.txt`，可以放入以下內容：
-
-```txt
-streamlit
-numpy
-matplotlib
-scipy
-```
-
----
-
-## 執行方式
-
-在專案資料夾中執行：
+Run the Streamlit app:
 
 ```bash
 streamlit run app.py
 ```
 
-執行後，瀏覽器會自動開啟 Streamlit UI。
+After launching the app, use the sidebar to choose:
+
+- Sampling method
+- Sample size $n$
+- Random seed
+
+The application will display:
+
+- Sample size
+- Sample mean
+- Sample median
+- Sample standard deviation
+- Histogram with theoretical density curve
+- KS statistic
+- p-value
+- First 20 generated samples
 
 ---
 
-## 使用方式
+## Statistical Methods
 
-在側邊欄中可以設定：
+### 1. Acceptance-Rejection Sampling for $N(0,1)$
 
-1. 抽樣方法
-2. 樣本數
-3. 隨機種子
-
-按下「產生樣本」後，主畫面會顯示：
-
-- 樣本數
-- 樣本平均數
-- 樣本中位數
-- 樣本標準差
-- 直方圖與理論密度比較
-- KS 檢定結果
-- 前 20 筆樣本
-
----
-
-## 方法一：Acceptance-Rejection 產生標準常態分布
-
-目標分布為標準常態分布：
+The target density is the standard normal density:
 
 $$
-f(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}
+f(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}.
 $$
 
-本專案使用 Laplace 分布作為提議分布：
+The proposal distribution used in this project is the Laplace distribution:
 
 $$
-g(x)=\frac{1}{2}e^{-|x|}
+g(x)=\frac{1}{2}e^{-|x|}.
 $$
 
-Acceptance-Rejection 方法的核心想法是找到一個常數 $M$，使得：
+Acceptance-Rejection Sampling requires a constant $M$ such that:
 
 $$
-f(x) \leq M g(x)
+f(x) \leq M g(x), \qquad \forall x.
 $$
 
-然後從提議分布 $g(x)$ 抽樣，再用以下機率接受樣本：
+A proposed sample $X$ is accepted with probability:
 
 $$
-\frac{f(x)}{M g(x)}
-$$
-
-若接受，該樣本就被視為來自目標分布 $f(x)$。
-
----
-
-## 方法二：Box-Muller 極座標轉換產生標準常態分布
-
-若：
-
-$$
-U_1, U_2 \sim \mathrm{Uniform}(0,1)
-$$
-
-令：
-
-$$
-R = \sqrt{-2\log U_1}
-$$
-
-$$
-\theta = 2\pi U_2
-$$
-
-則：
-
-$$
-Z_1 = R\cos(\theta)
-$$
-
-$$
-Z_2 = R\sin(\theta)
-$$
-
-會服從標準常態分布：
-
-$$
-Z_1, Z_2 \sim N(0,1)
-$$
-
-因此 Box-Muller 方法可以一次產生兩個標準常態樣本。
-
----
-
-## 方法三：Acceptance-Rejection 產生標準柯西分布
-
-目標分布為標準柯西分布：
-
-$$
-f(x)=\frac{1}{\pi(1+x^2)}
-$$
-
-本專案使用以下提議分布：
-
-$$
-g(x)=\frac{1}{2(1+|x|)^2}
-$$
-
-此提議分布的尾巴夠厚，可以用來包住柯西分布。
-
-Acceptance-Rejection 方法同樣需要找到常數 $M$，使得：
-
-$$
-f(x) \leq M g(x)
-$$
-
-本專案使用：
-
-$$
-M=\frac{4}{\pi}
-$$
-
-接受機率為：
-
-$$
-\frac{f(x)}{M g(x)}
+\alpha(X)=\frac{f(X)}{M g(X)}.
 $$
 
 ---
 
-## 為什麼柯西分布的圖要限制範圍？
+### 2. Box-Muller Transform for $N(0,1)$
 
-標準柯西分布具有厚尾特性，因此很容易產生極端值，例如：
+Let:
 
 $$
-1000,\ -3000,\ 5000
+U_1, U_2 \sim \mathrm{Uniform}(0,1).
 $$
 
-如果直接畫完整樣本範圍，x 軸會被極端值拉得很寬，使得主要密度集中區域看起來像一條細線。
+Define:
 
-因此在畫圖時，本專案使用：
+$$
+R = \sqrt{-2\log U_1},
+$$
+
+$$
+\theta = 2\pi U_2.
+$$
+
+Then:
+
+$$
+Z_1 = R\cos(\theta),
+$$
+
+$$
+Z_2 = R\sin(\theta),
+$$
+
+and:
+
+$$
+Z_1, Z_2 \sim N(0,1).
+$$
+
+Therefore, the Box-Muller method generates two independent standard normal samples at once.
+
+---
+
+### 3. Acceptance-Rejection Sampling for $\mathrm{Cauchy}(0,1)$
+
+The target density is the standard Cauchy density:
+
+$$
+f(x)=\frac{1}{\pi(1+x^2)}.
+$$
+
+The proposal density used in this project is:
+
+$$
+g(x)=\frac{1}{2(1+|x|)^2}.
+$$
+
+This proposal distribution has sufficiently heavy tails to dominate the Cauchy density.  
+The constant used in this project is:
+
+$$
+M=\frac{4}{\pi}.
+$$
+
+The acceptance probability is:
+
+$$
+\alpha(X)=\frac{f(X)}{M g(X)}.
+$$
+
+---
+
+## Why the Cauchy Plot Uses a Limited Range
+
+The standard Cauchy distribution has heavy tails, so it may generate extreme values such as:
+
+$$
+1000,\quad -3000,\quad 5000.
+$$
+
+If the histogram is drawn over the full sample range, the x-axis may become extremely wide and the main density region will be visually compressed.
+
+Therefore, the histogram range is limited for visualisation:
 
 ```python
 range=(x_min, x_max)
 ```
 
-讓直方圖只顯示主要區間，例如：
+For the standard Cauchy case, the default display range is:
 
 $$
-[-10,10]
+[-10,10].
 $$
 
-但要注意，這只是繪圖視覺化上的限制，KS 檢定仍然使用完整樣本。
+This only affects the plot.  
+The KS test still uses the complete sample without removing extreme values.
 
 ---
 
-## Kolmogorov-Smirnov 檢定
+## Kolmogorov-Smirnov Test
 
-本專案使用 Kolmogorov-Smirnov 檢定比較模擬樣本與理論分布。
+The Kolmogorov-Smirnov test compares the empirical distribution function of the generated samples with the theoretical cumulative distribution function.
 
-虛無假設：
-
-$$
-H_0: \text{樣本來自指定理論分布}
-$$
-
-對立假設：
+Null hypothesis:
 
 $$
-H_1: \text{樣本不是來自指定理論分布}
+H_0: \text{the samples are drawn from the specified theoretical distribution}.
 $$
 
-若：
+Alternative hypothesis:
 
 $$
-p\text{-value} > 0.05
+H_1: \text{the samples are not drawn from the specified theoretical distribution}.
 $$
 
-通常表示沒有足夠證據拒絕 $H_0$，也就是樣本看起來沒有明顯偏離目標分布。
-
-若：
+If:
 
 $$
-p\text{-value} \leq 0.05
+p\text{-value} > 0.05,
 $$
 
-則表示拒絕 $H_0$，樣本可能與理論分布存在明顯差異。
+there is not enough evidence to reject $H_0$.
+
+If:
+
+$$
+p\text{-value} \leq 0.05,
+$$
+
+the sample may significantly deviate from the target distribution.
 
 ---
 
-## 中文字體顯示問題
+## Code Design
 
-若圖中的中文無法正常顯示，可以在 `utils/plot_utils.py` 中設定 Matplotlib 字體：
+The application is designed to keep `app.py` simple.
+
+| Module | Responsibility |
+|---|---|
+| `app.py` | Streamlit UI and workflow control |
+| `samplers/normal_ar.py` | Acceptance-Rejection Sampling for $N(0,1)$ |
+| `samplers/normal_box_muller.py` | Box-Muller Transform |
+| `samplers/cauchy_ar.py` | Acceptance-Rejection Sampling for $\mathrm{Cauchy}(0,1)$ |
+| `utils/plot_utils.py` | Histogram and theoretical density plotting |
+| `utils/test_utils.py` | Kolmogorov-Smirnov test |
+
+---
+
+## Chinese Font Support
+
+If Chinese characters cannot be displayed correctly in Matplotlib figures, set the font configuration in `utils/plot_utils.py`:
 
 ```python
 plt.rcParams["font.sans-serif"] = [
@@ -323,56 +345,35 @@ plt.rcParams["font.sans-serif"] = [
 plt.rcParams["axes.unicode_minus"] = False
 ```
 
-其中：
+---
 
-- `Microsoft JhengHei`：Windows 常見的微軟正黑體
-- `SimHei`：黑體
-- `Noto Sans CJK TC`：Noto 繁體中文字體
-- `Arial Unicode MS`：支援多語系的字體
+## Requirements
+
+```txt
+streamlit
+numpy
+matplotlib
+scipy
+```
 
 ---
 
-## 技術重點
+## Future Work
 
-本專案涵蓋以下統計與程式概念：
+Possible extensions include:
 
-- 隨機變數模擬
-- 均勻分布抽樣
-- Acceptance-Rejection 方法
-- Box-Muller 轉換
-- 標準常態分布
-- 標準柯西分布
-- 機率密度函數
-- 直方圖與理論密度比較
-- Kolmogorov-Smirnov 檢定
-- Streamlit UI 設計
-- Python 模組化設計
-
----
-
-## 未來可擴充方向
-
-未來可以加入更多抽樣方法，例如：
-
-- 反函數法產生指數分布
-- 反函數法產生標準柯西分布
-- Gamma 分布抽樣
-- Poisson 分布抽樣
-- Metropolis-Hastings 方法
-- Gibbs Sampling
-- 多變量常態分布抽樣
-
-也可以進一步加入：
-
-- 樣本平均收斂動畫
-- 不同樣本數下的分布比較
-- 多次模擬下的 p-value 分布
+- Inverse Transform Sampling
+- Exponential distribution sampling
+- Gamma distribution sampling
+- Poisson distribution sampling
 - Q-Q plot
-- CDF 比較圖
-- 匯出樣本 CSV 功能
+- CDF comparison plot
+- repeated p-value simulation
+- CSV export
+- PNG export
 
 ---
 
-## 作者
+## License
 
-本專案用於統計模擬、隨機抽樣方法與分布檢定的學習展示。
+This project is released under the MIT License.
